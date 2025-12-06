@@ -14,26 +14,26 @@ ocr = PaddleOCR(use_textline_orientation=True, lang="en")
 def extract_text_from_pdf(pdf_path):
     text_pages = []
     with pdfplumber.open(pdf_path) as pdf:
-        for page in pdf.pages:
+        for page_num, page in enumerate(pdf.pages, 1):
             text = page.extract_text()
             if text:
-                text_pages.append(text)
-    return "\n\n".join(text_pages)
+                text_pages.append({"Page": page_num, "Content": text})
+    return text_pages
 
 
 def extract_text_ocr(pdf_path):
     images = convert_from_path(pdf_path, dpi=300)
-    full_text = []
+    text_pages = []
 
-    for img in images:
+    for page_num, img in enumerate(images, 1):
         result = ocr.ocr(img, cls=True)
         page_lines = []
         for line in result:
-            for box, (text, conf) in line:
+            for _, (text, _) in line:
                 page_lines.append(text)
-        full_text.append("\n".join(page_lines))
+        text_pages.append({"Page": page_num, "Content": "\n".join(page_lines)})
 
-    return "\n\n".join(full_text)
+    return text_pages
 
 
 def process_pdfs():
@@ -50,14 +50,20 @@ def process_pdfs():
         text = extract_text_from_pdf(pdf_path)
 
         # step 2: If no text found, use OCR
-        if not text.strip():
+        if not text:
             print("  ➜ Using OCR")
             text = extract_text_ocr(pdf_path)
         else:
             print("  ➜ Using direct text")
 
         with open(output_file, "w", encoding="utf-8") as f:
-            f.write(text)
+            # Format the text pages into readable output
+            output_text = ""
+            for page_data in text:
+                output_text += (
+                    f"\n--- Page {page_data['Page']} ---\n{page_data['Content']}\n"
+                )
+            f.write(output_text)
 
         print(f"  ➜ Saved to {output_file}")
 

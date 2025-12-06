@@ -1,3 +1,5 @@
+
+--- Page 1 ---
 TAX INVOICE (ORIGINAL FOR RECIPIENT) e-Invoice
 IRN :baabc005796a01ff0e0d4a8b663c15396841eb292c-
 5574aa2b8c3ea61b316680
@@ -64,6 +66,7 @@ continued to page number 2
 SUBJECT TO G.B. NAGAR JURISDICTION
 This is a Computer Generated Invoice
 
+--- Page 2 ---
 TAX INVOICE(Page 2) (ORIGINAL FOR RECIPIENT)
 Amit and Company- Invoice No. e-Way Bill No. Dated
 E-99, SECTOR-9, NOIDA-201301 AC2526/5124 401635651904 17-Oct-25
@@ -124,6 +127,7 @@ Authorised Signatory
 SUBJECT TO G.B. NAGAR JURISDICTION
 This is a Computer Generated Invoice
 
+--- Page 3 ---
 TAX INVOICE (DUPLICATE FOR TRANSPORTER) e-Invoice
 IRN :baabc005796a01ff0e0d4a8b663c15396841eb292c-
 5574aa2b8c3ea61b316680
@@ -190,6 +194,7 @@ continued to page number 2
 SUBJECT TO G.B. NAGAR JURISDICTION
 This is a Computer Generated Invoice
 
+--- Page 4 ---
 TAX INVOICE(Page 2) (DUPLICATE FOR TRANSPORTER)
 Amit and Company- Invoice No. e-Way Bill No. Dated
 E-99, SECTOR-9, NOIDA-201301 AC2526/5124 401635651904 17-Oct-25
